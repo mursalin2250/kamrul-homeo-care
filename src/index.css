@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* Onest loaded via Google Fonts in index.html */
+@theme {
+  /* Colors — exact from Webflow */
+  --color-primary: #266cfe;
+  --color-black: #0b122f;
+  --color-dark-blue: #091231;
+  --color-dark-bg-2: #171f3d;
+  --color-gray: #595a60;
+  --color-gray-w: #a4b0c2;
+  --color-dark-gray-border: #3f465d;
+  --color-white: #ffffff;
+  --color-light-w: #f1f5fb;
+  --color-light-color: #f2f6fe;
+  --color-light-cyan: #daf5ff;
+  --color-light-green: #e0ffe4;
+  --color-drak-green: #caedce;
+  --color-green-x: #b3d5b7;
+  --color-light-gre-1: #d0fad5;
+  --color-green: #e0ffe4;
+  --color-light-1: #92b5fe;
+  --color-blue-x: #4984fe;
+  --color-light-g-1: #d3dae5;
+  --color-light-gray-borde: #d3dae5;
+  --color-transparent-1: #ffffff26;
+  --color-transparent-2: #ffffff1c;
+  --color-transparent-3: #ffffff4f;
+
+  /* Font */
+  --font-onest: 'Onest', system-ui, sans-serif;
+
+  /* Container */
+  --container-max: 1343px;
+  --container-padding: 15px;
+
+  /* Radii */
+  --radius-x-1: 15px;
+  --radius-x-2: 23px;
+  --radius-x-3: 12px;
+  --radius-x-4: 25px;
+  --radius-x-7: 16px;
+  --radius-x-8: 24px;
+  --radius-x-9: 18px;
+  --radius-xx-1: 20px;
+  --radius-xx-2: 30px;
+  --radius-xx-3: 14px;
+  --radius-xx-5: 40px;
+  --radius-xx-6: 31px;
+  --radius-xx-7: 50px;
+  --radius-round: 50px;
+
+  /* Breakpoints — original Webflow */
+  --breakpoint-xs: 479px;
+  --breakpoint-sm: 767px;
+  --breakpoint-md: 991px;
+  --breakpoint-lg: 1280px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-2xl: 1920px;
+}
+
+/* Base resets matching Webflow */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-onest);
+  color: var(--color-black);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  background-color: transparent;
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: middle;
+  display: inline-block;
+  border: 0;
+}
+
+button, input, optgroup, select, textarea {
+  font: inherit;
+  margin: 0;
+  color: inherit;
+}
+
+/* Prevent FOUC on animated text */
+/* Content visible on first paint — animations enhance, they do not gate visibility */
+
+
+/* === Services: 3 shared rows per card row, so every liner sits at the same height === */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 30px; }
+.services-grid > .slider-wrap {
+  min-width: 0;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.services-grid .slider-inner-wrap {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+@media (max-width: 991px) {
+  .services-grid { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .services-grid > .slider-wrap { margin-bottom: 16px; }
+  /* Webflow removes the liner margins here; keep breathing room */
+  .services-grid .service-liner { margin: 20px 0; }
+}
+@media (max-width: 767px) { .services-grid { grid-template-columns: 1fr; } }
+
+/* === Marquee: design comes from carenova.webflow.css; only the scroll lives here === */
+.marquee-track-scroll {
+  width: max-content;
+  flex: none;
+  animation: marquee-scroll 60s linear infinite;
+}
+@keyframes marquee-scroll {
+  to { transform: translateX(calc(-50% - 13px)); } /* 13px = half the 26px gap */
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-scroll { animation: none; }
+}
+
+/* FAQ title is a <button> for keyboard access; keep the Webflow look */
+.faq-toggle { width: 100%; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
