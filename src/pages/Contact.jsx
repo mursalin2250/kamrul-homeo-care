@@ -1,104 +1,94 @@
-import { useRef } from 'react'
-import { gsap } from 'gsap'
-import { useGSAP } from '@gsap/react'
+import { t } from '../lib/lang'
+import content from '../content/site'
+import PageHero from '../components/shared/PageHero'
+import { asset } from '../data/assets'
+import Faq from '../components/home/Faq'
 
-function handleSubmit(e) {
-  e.preventDefault()
-  const form = e.target
-  form.style.display = 'none'
-  const fail = form.parentElement.querySelector('.w-form-fail')
-  if (fail) fail.style.display = 'block'
-  console.warn('Contact form submitted (no backend)')
+// No backend yet: show the Webflow error state instead of faking success.
+function handleSubmit(event) {
+  event.preventDefault()
+  event.target.style.display = 'none'
+  event.target.parentElement.querySelector('.w-form-fail').style.display = 'block'
 }
 
-export default function Contact() {
-  const root = useRef(null)
-  useGSAP(() => {
-    gsap.from('.hero-heading', { opacity: 0, y: 36, duration: 0.9, ease: 'power3.out' })
-  }, { scope: root })
+export default function Contact({ text = content.contactPage }) {
 
   return (
-    <div ref={root}>
-      <section className="section">
-        <div className="w-layout-blockcontainer container-big w-container" style={{ paddingTop: 120, paddingBottom: 80 }}>
-          <div className="section-label">Contact</div>
-          <h1 className="hero-heading" style={{ fontSize: 'clamp(40px, 8vw, 96px)' }}>
-            Get In Touch
-          </h1>
-          <p className="sub-text" style={{ maxWidth: 560, marginTop: 16 }}>
-            Call for support at +1 (234) 567-890 or email support@carenova.com. Visit us at 4517
-            Washington Ave. Manchester, Kentucky.
-          </p>
-
-          <div className="w-form" style={{ marginTop: 40, maxWidth: 480 }}>
-            <form name="contact-form" onSubmit={handleSubmit}>
-              <label style={{ display: 'block', marginBottom: 8, fontWeight: 500 }}>Name</label>
-              <input
-                className="w-input"
-                type="text"
-                name="name"
-                required
-                style={{
-                  width: '100%',
-                  padding: '12px 16px',
-                  borderRadius: 12,
-                  border: '1px solid #d3dae5',
-                  marginBottom: 16,
-                }}
-              />
-              <label style={{ display: 'block', marginBottom: 8, fontWeight: 500 }}>Email</label>
-              <input
-                className="w-input"
-                type="email"
-                name="email"
-                required
-                style={{
-                  width: '100%',
-                  padding: '12px 16px',
-                  borderRadius: 12,
-                  border: '1px solid #d3dae5',
-                  marginBottom: 16,
-                }}
-              />
-              <label style={{ display: 'block', marginBottom: 8, fontWeight: 500 }}>Message</label>
-              <textarea
-                className="w-input"
-                name="message"
-                required
-                rows={5}
-                style={{
-                  width: '100%',
-                  padding: '12px 16px',
-                  borderRadius: 12,
-                  border: '1px solid #d3dae5',
-                  marginBottom: 16,
-                }}
-              />
-              <button
-                type="submit"
-                className="w-button"
-                style={{
-                  background: '#266cfe',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: 50,
-                  padding: '14px 28px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >
-                Send Message
-              </button>
-            </form>
-            <div className="w-form-done" style={{ display: 'none' }}>
-              <div>Thank you! Your submission has been received!</div>
-            </div>
-            <div className="w-form-fail" style={{ display: 'none', marginTop: 16, color: '#b00020' }}>
-              <div>Oops! Something went wrong while submitting the form.</div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div>
+<PageHero {...content.heroes.contact} />
+<section className="section">
+<div className="w-layout-blockcontainer container-big w-container">
+<div className="contact-form-block-wrap">
+<div className="contact-lt-title">
+<div className="contact-title-cover">
+<h3 className="left-heading" data-reveal="">{text.leftHeading}</h3>
+<div className="contact-subtext">
+<p className="sub-text left" data-reveal="">{text.subText}</p>
+</div>
+</div>
+<div className="contact-info-holder">
+<div className="contact-inner-holder" data-reveal="">
+<div className="contact-icon-image">
+<img src={asset('69b66b7eb4a8c90b4f8a5603_Message.svg')} loading="lazy" alt="" className="contact-icon" />
+</div>
+<div className="contact-text-holder">
+<div className="contact-text-title">{text.contactTextTitle}</div>
+<a href={text.href} className="contact-link">{text.contactLink}</a>
+</div>
+</div>
+<div className="contact-inner-holder" data-reveal="">
+<div className="contact-icon-image">
+<img src={asset('69b66d7adece13c7d9b5daed_Calling.svg')} loading="lazy" alt="" className="contact-icon" />
+</div>
+<div className="contact-text-holder">
+<div className="contact-text-title">{text.contactTextTitle2}</div>
+<a href={text.href2} className="contact-link">{text.contactLink2}</a>
+</div>
+</div>
+</div>
+</div>
+<div id="w-node-_3c182693-9fe6-cb03-953f-738d8eb99c1f-1cfe9e91" className="form-block w-form">
+<form id="wf-form-Name" name="wf-form-Name" className="contact-from" onSubmit={handleSubmit}>
+<div className="get-title-wraper" data-reveal="">
+<h4 className="get-title">{text.getTitle}</h4>
+<div className="subetext-wrap">
+<p className="from-subtext">{text.fromSubtext}</p>
+</div>
+</div>
+<div className="from-row-copy" data-reveal="">
+<div className="form-text-wrap">
+<input className="contact-form-field w-input" maxLength="256" name="first-name" placeholder={text.placeholder} type="text" id="Full-Name" required />
+</div>
+<div className="form-text-wrap">
+<input className="contact-form-field w-input" maxLength="256" name="last-name" placeholder={text.placeholder2} type="text" id="Name" required />
+</div>
+</div>
+<div className="form-text-wrap" data-reveal="">
+<input className="contact-form-field w-input" maxLength="256" name="Email" placeholder={text.placeholder3} type="email" id="Email" required />
+</div>
+<div className="form-text-wrap" data-reveal="">
+<input className="contact-form-field massage w-input" maxLength="256" name="Massage" placeholder={text.placeholder4} type="text" id="Massage" required />
+</div>
+<div className="form-button-wrap" data-reveal="">
+<input type="submit" data-wait="Please wait..." className="from-submit-button w-button" value={text.value} />
+</div>
+</form>
+<div className="success-message w-form-done">
+<div className="success-text">{text.successText}</div>
+</div>
+<div className="error-message w-form-fail">
+<div >
+{t('Oops! Something went wrong while submitting the form.')}
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<Faq
+  items={content.faq.contact}
+  intro={<p className="faq-ans-text" data-reveal="">{text.faqAnsText}</p>}
+/>
     </div>
   )
 }

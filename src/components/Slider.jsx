@@ -22,6 +22,7 @@ export default function Slider({
   maskClassName = '',
   slideClassName = '',
   overflow = 'hidden',
+  gap = 0,
   leftIcon = <div className="icon w-icon-slider-left" />,
   rightIcon = <div className="icon-2 w-icon-slider-right" />,
   showArrows = true,
@@ -110,7 +111,7 @@ export default function Slider({
                   pointerEvents: isActive ? 'auto' : 'none',
                 }
               : {
-                  transform: `translateX(${(i - index) * 100}%)`,
+                  transform: `translateX(calc(${(i - index) * 100}% + ${(i - index) * gap}px))`,
                   transition: `transform ${duration}ms ${easing}`,
                   position: i === 0 ? 'relative' : 'absolute',
                   inset: i === 0 ? undefined : 0,

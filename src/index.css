@@ -137,5 +137,131 @@ button, input, optgroup, select, textarea {
   .marquee-track-scroll { animation: none; }
 }
 
-/* FAQ title is a <button> for keyboard access; keep the Webflow look */
-.faq-toggle { width: 100%; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
+/* FAQ: <button> reset must not remove the Webflow .faq-title padding-top */
+.faq-toggle { width: 100%; border: 0; background: none; padding-inline: 0; padding-bottom: 0; text-align: left; cursor: pointer; gap: 16px; }
+.faq-toggle .faq-heading { display: block; margin: 10px 0; }
+.faq-toggle .plus-minus, .faq-toggle .horizontal, .faq-toggle .vertical { display: block; }
+.faq-toggle .plus-minus { flex: none; }
+.faq-toggle .vertical { transition: transform .25s cubic-bezier(.23, 1, .32, 1); }
+.is-open .faq-toggle .vertical { transform: rotate(0deg); }
+.faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s cubic-bezier(.23, 1, .32, 1); }
+.is-open .faq-panel { grid-template-rows: 1fr; }
+.faq-panel > .faq-answer { min-height: 0; }
+
+/* FAQ: centered heading, full-width cards (all screen sizes) */
+.faq-ara-conetnt.faq-centered { display: grid; grid-template-columns: minmax(0, 1fr); }
+.faq-centered .faq-left-conetnt { align-items: center; text-align: center; }
+.faq-centered .faq-sub-text { margin-inline: auto; }
+.faq-centered .faq-list { max-width: none; }
+
+@media (max-width: 991px) {
+  .footer-grid { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* Testimonials: card fits its slide so the slider gap shows */
+@media (min-width: 768px) {
+  .testimonials-slide .clinet-info-wrap { width: 100%; margin-inline: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel, .faq-toggle .vertical { transition: none; }
+}
+
+/* Blog cards: gentle image zoom on hover */
+.blog-image-wrap { overflow: hidden; }
+.blog-image { transition: transform .4s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .blog-link:hover .blog-image { transform: scale(1.04); }
+}
+
+/* Services page: all cards at once, so rows need a gap */
+@media (min-width: 992px) { .services-page .services-grid { row-gap: 30px; } }
+
+/* Brand: logo mark plus the clinic name on two lines */
+.brand-mark { width: 44px; height: 44px; flex: none; }
+.brand-name { display: flex; flex-direction: column; margin-left: 10px; font-size: 18px; line-height: 1.2; font-weight: 600; color: var(--color-black); white-space: nowrap; }
+.brand-name.light { color: var(--color-white); font-size: 22px; }
+.navbar-logo-link, .footer-logo-link { display: flex; align-items: center; }
+@media (max-width: 479px) { .navbar-main .brand-name { font-size: 14px; margin-left: 8px; } .navbar-main .brand-mark { width: 34px; height: 34px; } }
+
+/* Hover and press feedback */
+.button-blue-overlay, .slider-icon, .team-image { transition: transform .3s cubic-bezier(.23, 1, .32, 1), opacity .2s ease; }
+.nav-button:active, .blue-button-wrap:active, .button-link-wrap:active, .slider-arrow:active, .service-dot:active { transform: scale(.97); }
+.slider-arrow.left:active { transform: translate(-106%, 76%) scale(.97); }
+.slider-arrow.right:active { transform: translate(24%, 76%) scale(.97); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nav-button:hover .button-blue-overlay { transform: translateY(-101%); }
+  .button-link-wrap:hover { background-color: var(--color-light-cyan); }
+  .team-item:hover .team-image { transform: scale(1.04); }
+  .footer-link:hover { transform: translateX(4px); }
+  .slider-arrow:hover { background-color: var(--color-primary); border-color: var(--color-primary); }
+  .slider-arrow:hover .slider-icon._01 { opacity: 0; }
+  .slider-arrow:hover .slider-icon._02 { opacity: 1; }
+}
+.professionals-image-wrap { overflow: hidden; border-radius: 20px; }
+
+/* Copy is written in sentence case; do not let the template capitalise it */
+.button-bule-text, .button-inner-text, .blog-heading, .cart-title, .team-name-grren { text-transform: none; }
+/* Testimonials: keep cards full width even when a review is short */
+.testimonials-slide .review-wrap { flex: 1; }
+/* Placeholder is far longer than a real number */
+.advanced-title.is-placeholder { font-size: 40px; }
+
+/* Current page stays highlighted in the navbar */
+.navbar-main .nav-link-text.w--current, .navbar-main .nav-link-text.w--current .nav-text { color: var(--color-primary); }
+
+/* Appointment card: same border colour as the FAQ cards, so it reads apart from the photo */
+.from-bg { border: 1px solid var(--color-light-gray-borde); }
+
+/* The long clinic name plus five links needs a tighter bar on small laptops */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar-main .brand-mark { width: 32px; height: 32px; }
+  .navbar-main .brand-name { font-size: 14px; margin-left: 8px; }
+  .navbar-inner-menu-2 { column-gap: 14px; }
+  .navbar-main .nav-link-text { padding-inline: 0; font-size: 14px; }
+  .navbar-main .nav-button { white-space: nowrap; padding-inline: 18px; }
+}
+
+/* Blog article spacing (the Webflow sample spaces with empty paragraphs) */
+.rich-text-wrap h3, .rich-text-wrap h4 { margin: 28px 0 14px; }
+.rich-text-wrap p { margin-bottom: 18px; }
+.rich-text-wrap blockquote { margin: 8px 0 24px; }
+
+/* Long article titles wrap onto new lines without the lines colliding */
+.blog-hero-title { line-height: 1.25; overflow-wrap: break-word; text-wrap: balance; padding-inline: 16px; }
+
+html[lang='bn'] body, html[lang='bn'] body * { font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; letter-spacing: normal; }
+html[lang='bn'] h1, html[lang='bn'] h2, html[lang='bn'] h3 { line-height: 1.35; }
+
+.lang-button { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; margin-right: 10px; padding: 8px 16px; border: 1px solid var(--color-light-gray-borde); border-radius: 999px; background: #fff; color: var(--color-primary); font-weight: 600; white-space: nowrap; cursor: pointer; transition: transform .16s ease-out; }
+.lang-button:active { transform: scale(.97); }
+.navbar-button-wrap { display: flex; align-items: center; justify-content: flex-end; }
+@media (max-width: 991px) { .navbar-button-wrap .lang-button { order: -1; } }
+@media (max-width: 479px) { .lang-button { padding: 6px 10px; margin-right: 6px; font-size: 14px; } }
+
+/* Footer: equal gaps between Call, Email and Visit. The last column has one
+   width in both rows, so Social Media starts where the address text starts. */
+.address-line { display: block; }
+@media (min-width: 992px) {
+  .footer-inner { display: grid; column-gap: 40px; grid-template-columns: minmax(0, 1fr) 80px var(--visit-col); --visit-col: 336px; }
+  .footer-grid { display: contents; }
+  .footer-inner > .footer-grid > :last-child { padding-left: 58px; }
+  .footer-inner-contact { display: grid; grid-template-columns: auto auto var(--visit-col); justify-content: space-between; column-gap: 24px; --visit-col: 336px; }
+  .footer-inner-contact > * { align-items: flex-start; justify-self: start; }
+  .footer-inner-contact .contact-link-wrap { justify-content: flex-start; }
+  .footer-inner-contact .footer-contact-link { max-width: none; width: auto; font-size: 14px; }
+  .footer-inner-contact .address-line { white-space: nowrap; }
+}
+@media (min-width: 1200px) {
+  .footer-inner, .footer-inner-contact { --visit-col: 374px; }
+  .footer-inner-contact .footer-contact-link { font-size: inherit; }
+}
+
+/* Mobile menu drops below the bar, full width (Webflow's script normally positions it) */
+@media (max-width: 991px) {
+  .navbar-main .navbar-wrapper-2 { position: relative; }
+  .navbar-main .navbar-menu-2.w--nav-menu-open { position: absolute; top: 100%; bottom: auto; left: 0; right: 0; width: 100%; min-width: 0; transform: none !important; background: #fff; box-shadow: 0 16px 24px rgb(10 20 50 / .12); z-index: 1001; }
+}
+
+/* Room for descenders (y, g) inside the heading reveal mask */
+.split-line-mask { padding-bottom: .15em; margin-bottom: -.15em; }

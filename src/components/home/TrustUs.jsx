@@ -1,15 +1,12 @@
+import content from '../../content/site'
+import SectionHeading from '../shared/SectionHeading'
 import { asset } from '../../data/assets'
 
-export default function TrustUs() {
+export default function TrustUs({ text = content.trustUs }) {
   return (
     <section className="section color">
                 <div className="w-layout-blockcontainer container-big w-container">
-                    <div className="heading-wraper">
-                        <h3 className="heading-title">Why Patients Trust Us</h3>
-                        <div className="subheading-wrap services">
-                            <p className="sub-text">Your happiness is our mission. Our health and hospital policy outlines the strategies and practices technology companies</p>
-                        </div>
-                    </div>
+                    <SectionHeading {...content.headings.trustUs} textVariant="services" />
                     <div className="reason-grid-wrap">
                         <div className="reason-image-wrap">
                             <div className="trusted-left-wrap">
@@ -22,8 +19,8 @@ export default function TrustUs() {
                                             <img loading="lazy" src={asset('69b639070950627c7fb32847_Time_Square.svg')} alt="" />
                                         </div>
                                         <div className="green-time-wrap">
-                                            <div className="date-text">Sun, May 21</div>
-                                            <div className="time-text">08:00pm - 10:00pm</div>
+                                            <div className="date-text">{text.dateText}</div>
+                                            <div className="time-text">{text.timeText}</div>
                                         </div>
                                     </div>
                                     <div className="trust-client-wrap">
@@ -31,14 +28,13 @@ export default function TrustUs() {
                                             <img loading="lazy" src={asset('69afc43530ac9618def8e00f_Group_18_1_.webp')} alt="" className="client-tiket-image" />
                                         </div>
                                         <div className="green-name-wrap">
-                                            <div className="team-name-grren">Robert Williams</div>
-                                            <p className="job-position-green">Senior Specialist</p>
+                                            <div className="team-name-grren">{text.teamNameGrren}</div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div className="trust-content-wrap">
-                                <img src={asset('69c4c72430cf82c038493af3_Group_52.svg')} loading="lazy" alt="" className="more-image" />
+                                <img src={asset('card-family.svg')} loading="lazy" alt="" className="more-image" />
                                 <div className="reason-inner-wrap">
                                     <img loading="lazy" src={asset('69b4d60765fdaa5078ad06d7_Mask_group_17_.avif')} alt="" className="reason-image" />
                                 </div>
@@ -50,27 +46,27 @@ export default function TrustUs() {
                                     <div className="care-arrow-wrap">
                                         <img loading="lazy" src={asset('69b4d33b151d598554fc07c8_Simplification.svg')} alt="" className="care-image" />
                                     </div>
-                                    <div className="care-title">Comfortable Facilities</div>
+                                    <div className="care-title">{text.careTitle}</div>
                                 </div>
-                                <div className="crad-subtext">From modern lab tests to high-end imaging, we use the latest technology for accurate and fast results.</div>
+                                <div className="crad-subtext">{text.cradSubtext}</div>
                             </div>
                             <div className="reason-block">
                                 <div className="trust-title">
                                     <div className="care-arrow-wrap">
                                         <img loading="lazy" src={asset('69b61c9e08953b0691ecca8b_Simplification_1_.svg')} alt="" className="care-image" />
                                     </div>
-                                    <div className="care-title">Aftercare Prevention</div>
+                                    <div className="care-title">{text.careTitle2}</div>
                                 </div>
-                                <div className="crad-subtext">From modern lab tests to high-end imaging, we use the latest technology for accurate and fast results.</div>
+                                <div className="crad-subtext">{text.cradSubtext2}</div>
                             </div>
                             <div className="reason-block">
                                 <div className="trust-title">
                                     <div className="care-arrow-wrap">
                                         <img loading="lazy" src={asset('69b4d33b151d598554fc07c8_Simplification.svg')} alt="" className="care-image" />
                                     </div>
-                                    <div className="care-title">Life Skills Support</div>
+                                    <div className="care-title">{text.careTitle3}</div>
                                 </div>
-                                <div className="crad-subtext">From modern lab tests to high-end imaging, we use the latest technology for accurate and fast results.</div>
+                                <div className="crad-subtext">{text.cradSubtext3}</div>
                             </div>
                         </div>
                     </div>

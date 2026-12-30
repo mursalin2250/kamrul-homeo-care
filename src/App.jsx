@@ -1,56 +1,58 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
-import { useEffect } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useGSAP } from '@gsap/react'
+import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { subscribe, getLang } from './lib/lang'
+import Motion from './lib/Motion'
 
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import About from './pages/About'
 import Blogs from './pages/Blogs'
+import BlogDetails from './pages/BlogDetails'
 import Contact from './pages/Contact'
+import Services from './pages/Services'
 import StyleGuide from './pages/StyleGuide'
-
-gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0)
-    ScrollTrigger.getAll().forEach((t) => t.kill())
-    const t = setTimeout(() => ScrollTrigger.refresh(), 150)
-    return () => clearTimeout(t)
   }, [pathname])
   return null
 }
 
+// Set once the visitor has navigated or switched language.
+let settled = false
+
+// Keyed by route and language so animations are rebuilt for each.
+// After the first view, what is already on screen appears immediately.
+function PageMotion({ lang }) {
+  const { pathname, key } = useLocation()
+  const [initialLang] = useState(lang)
+  if (key !== 'default' || lang !== initialLang) settled = true
+  return <Motion key={pathname + lang} instant={settled} />
+}
+
 function App() {
-  useEffect(() => {
-    const markReady = () => document.documentElement.classList.add('gsap-ready')
-    // Always reveal content quickly — do not block on fonts forever
-    markReady()
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(markReady).catch(markReady)
-    }
-    const t = setTimeout(markReady, 50)
-    return () => clearTimeout(t)
-  }, [])
+  const lang = useSyncExternalStore(subscribe, getLang)
 
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="page-wraper">
+      <div className="page-wraper" key={lang}>
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/blogs" element={<Blogs />} />
+          <Route path="/blogs/:slug" element={<BlogDetails />} />
+          <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/style-guide" element={<StyleGuide />} />
         </Routes>
         <Footer />
       </div>
+      <PageMotion lang={lang} />
     </BrowserRouter>
   )
 }

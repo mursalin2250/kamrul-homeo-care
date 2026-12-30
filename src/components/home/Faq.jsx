@@ -1,40 +1,36 @@
+import content from '../../content/site'
 import { useState } from 'react'
 
-const QUESTIONS = [
-  { question: '1. Do I need an appointment before visiting?', answer: 'Yes, we recommend booking an appointment to reduce waiting time.' },
-  { question: '2. What are your consultation hours?', answer: 'Yes, we recommend booking an appointment to reduce waiting time.' },
-  { question: '3. Do you offer online consultations?', answer: 'Yes, we recommend booking an appointment to reduce waiting time.' },
-  { question: '4. What should I bring to my appointment?', answer: 'Yes, we recommend booking an appointment to reduce waiting time.' },
-  { question: '5. Do you accept health insurance?', answer: 'Yes, we recommend booking an appointment to reduce waiting time.' },
-]
-
-export default function Faq() {
-  const [open, setOpen] = useState(0)
+export default function Faq({ text = content.faqSection, items = content.faq.home, intro }) {
+  const [open, setOpen] = useState(null)
 
   return (
     <section className="section">
                 <div className="w-layout-blockcontainer container-big w-container">
-                    <div className="faq-ara-conetnt">
+                    <div className={`faq-ara-conetnt faq-centered`}>
                         <div className="faq-left-conetnt">
-                            <h3 className="left-heading">Frequently asked questions</h3>
-                            <p className="faq-sub-text">Hear what our patients have to say about their experience with our care. Hear what our patients have to say about their</p>
+                            <h3 className="left-heading">{text.leftHeading}</h3>
+                            {intro ?? <p className="faq-sub-text">{text.faqSubText}</p>}
                         </div>
                         <div className="faq-list">
-  {QUESTIONS.map(({ question, answer }, index) => (
-    <div key={question} className="faq-accordion">
-      <button type="button" className="faq-title faq-toggle" aria-expanded={open === index}
-        onClick={() => setOpen(open === index ? null : index)}>
-        <div className="faq-heading">{question}</div>
-        <div className="plus-minus">
-          <div className="horizontal" />
-          {open !== index && <div className="vertical" />}
+  {items.map(({ question, answer }, index) => {
+    const isOpen = open === index
+    return (
+      <div key={question} className={`faq-accordion${isOpen ? ' is-open' : ''}`}>
+        <button type="button" className="faq-title faq-toggle" aria-expanded={isOpen}
+          aria-controls={`faq-answer-${index}`} onClick={() => setOpen(isOpen ? null : index)}>
+          <span className="faq-heading">{question}</span>
+          <span className="plus-minus" aria-hidden="true">
+            <span className="horizontal" />
+            <span className="vertical" />
+          </span>
+        </button>
+        <div id={`faq-answer-${index}`} className="faq-panel" inert={!isOpen}>
+          <div className="faq-answer"><p className="faq-ans-text">{answer}</p></div>
         </div>
-      </button>
-      {open === index && (
-        <div className="faq-answer"><p className="faq-ans-text">{answer}</p></div>
-      )}
-    </div>
-  ))}
+      </div>
+    )
+  })}
 </div>
                     </div>
                 </div>
