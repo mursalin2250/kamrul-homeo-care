@@ -1,3 +1,4 @@
+import DateField from '../shared/DateField'
 import content from '../../content/site'
 import { asset } from '../../data/assets'
 
@@ -27,7 +28,7 @@ export default function Contact({ text = content.contactForm }) {
                                     <form id="wf-form-From" name="wf-form-From" onSubmit={handleSubmit} className="bottom-form">
                                         <input className="horizontal-input w-input" maxLength={256} name="name" placeholder={text.placeholder} type="text" id="name" />
                                         <input className="horizontal-input w-input" maxLength={256} name="contact" placeholder={text.placeholder2} type="text" id="contact" required />
-                                        <input className="horizontal-input w-input" maxLength={256} name="Text" placeholder={text.placeholder3} type="text" id="Text" required />
+                                        <DateField className="horizontal-input" label={text.placeholder3} />
                                         <input type="submit" className="submit-button-2 w-button" value={text.value} />
                                     </form>
                                     <div className="bottom-success-message w-form-done">

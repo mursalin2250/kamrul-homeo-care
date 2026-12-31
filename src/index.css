@@ -154,6 +154,16 @@ button, input, optgroup, select, textarea {
 .faq-centered .faq-sub-text { margin-inline: auto; }
 .faq-centered .faq-list { max-width: none; }
 
+/* Footer: three equal columns, shared by the links row and the contact row */
+@media (min-width: 992px) {
+  .footer-inner, .footer-inner-contact { display: grid; column-gap: 40px; }
+  .footer-inner { grid-template-columns: minmax(0, 1fr) 226px 200px; }
+  /* contact row keeps its own middle column, independent of Menus */
+  .footer-inner-contact { grid-template-columns: calc((100% - 300px) / 2) minmax(0, 1fr) 200px; }
+  .footer-grid { display: contents; }
+  .footer-inner-contact > * { align-items: flex-start; justify-self: start; }
+  .footer-inner-contact .contact-link-wrap { justify-content: flex-start; }
+}
 @media (max-width: 991px) {
   .footer-grid { display: grid; grid-template-columns: 1fr 1fr; }
 }
@@ -177,12 +187,21 @@ button, input, optgroup, select, textarea {
 /* Services page: all cards at once, so rows need a gap */
 @media (min-width: 992px) { .services-page .services-grid { row-gap: 30px; } }
 
-/* Brand: logo mark plus the clinic name on two lines */
+/* Brand: logo mark plus the clinic name as real text */
 .brand-mark { width: 44px; height: 44px; flex: none; }
-.brand-name { display: flex; flex-direction: column; margin-left: 10px; font-size: 18px; line-height: 1.2; font-weight: 600; color: var(--color-black); white-space: nowrap; }
-.brand-name.light { color: var(--color-white); font-size: 22px; }
+.brand-name { margin-left: 12px; font-size: 24px; font-weight: 600; color: var(--color-black); white-space: nowrap; }
+.brand-name.light { color: var(--color-white); }
 .navbar-logo-link, .footer-logo-link { display: flex; align-items: center; }
-@media (max-width: 479px) { .navbar-main .brand-name { font-size: 14px; margin-left: 8px; } .navbar-main .brand-mark { width: 34px; height: 34px; } }
+@media (max-width: 479px) { .brand-name { font-size: 18px; margin-left: 8px; } }
+
+/* Footer: address on two lines; Social Media lines up with the address text */
+.address-line { display: block; }
+@media (min-width: 992px) {
+  .footer-inner { grid-template-columns: minmax(0, 1fr) 226px 240px; }
+  /* 58px = contact icon + gap, so this column starts where the address text does */
+  .footer-inner > .footer-grid > :last-child { padding-left: 58px; }
+  .footer-inner-contact { grid-template-columns: calc((100% - 320px) / 2) minmax(0, 1fr) 240px; }
+}
 
 /* Hover and press feedback */
 .button-blue-overlay, .slider-icon, .team-image { transition: transform .3s cubic-bezier(.23, 1, .32, 1), opacity .2s ease; }
@@ -213,13 +232,30 @@ button, input, optgroup, select, textarea {
 /* Appointment card: same border colour as the FAQ cards, so it reads apart from the photo */
 .from-bg { border: 1px solid var(--color-light-gray-borde); }
 
+/* Footer: room for the full address on two lines */
+@media (min-width: 992px) {
+  .footer-inner { grid-template-columns: minmax(0, 1fr) 80px 340px; }
+  .footer-inner-contact { grid-template-columns: calc((100% - 300px) / 2) minmax(0, 1fr) 340px; }
+}
+@media (min-width: 992px) and (max-width: 1279px) {
+  .footer-inner { grid-template-columns: minmax(0, 1fr) 80px 300px; column-gap: 24px; }
+  .footer-inner-contact { grid-template-columns: auto auto 300px; justify-content: space-between; column-gap: 24px; }
+  .footer-inner-contact .footer-contact-link { font-size: 14px; }
+}
+
 /* The long clinic name plus five links needs a tighter bar on small laptops */
 @media (min-width: 992px) and (max-width: 1199px) {
   .navbar-main .brand-mark { width: 32px; height: 32px; }
-  .navbar-main .brand-name { font-size: 14px; margin-left: 8px; }
+  .navbar-main .brand-name { font-size: 15px; margin-left: 8px; }
   .navbar-inner-menu-2 { column-gap: 14px; }
   .navbar-main .nav-link-text { padding-inline: 0; font-size: 14px; }
   .navbar-main .nav-button { white-space: nowrap; padding-inline: 18px; }
+}
+
+/* Address stays on exactly two lines on wide screens (template caps the link width) */
+@media (min-width: 992px) {
+  .footer-inner-contact .footer-contact-link { max-width: none; width: auto; }
+  .footer-inner-contact .address-line { white-space: nowrap; }
 }
 
 /* Blog article spacing (the Webflow sample spaces with empty paragraphs) */
@@ -233,35 +269,85 @@ button, input, optgroup, select, textarea {
 html[lang='bn'] body, html[lang='bn'] body * { font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; letter-spacing: normal; }
 html[lang='bn'] h1, html[lang='bn'] h2, html[lang='bn'] h3 { line-height: 1.35; }
 
-.lang-button { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; margin-right: 10px; padding: 8px 16px; border: 1px solid var(--color-light-gray-borde); border-radius: 999px; background: #fff; color: var(--color-primary); font-weight: 600; white-space: nowrap; cursor: pointer; transition: transform .16s ease-out; }
+.lang-button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--color-light-gray-borde); border-radius: 999px; background: #fff; color: var(--color-primary); font-weight: 600; white-space: nowrap; cursor: pointer; transition: transform .16s ease-out; }
 .lang-button:active { transform: scale(.97); }
-.navbar-button-wrap { display: flex; align-items: center; justify-content: flex-end; }
-@media (max-width: 991px) { .navbar-button-wrap .lang-button { order: -1; } }
-@media (max-width: 479px) { .lang-button { padding: 6px 10px; margin-right: 6px; font-size: 14px; } }
 
-/* Footer: equal gaps between Call, Email and Visit. The last column has one
-   width in both rows, so Social Media starts where the address text starts. */
-.address-line { display: block; }
-@media (min-width: 992px) {
-  .footer-inner { display: grid; column-gap: 40px; grid-template-columns: minmax(0, 1fr) 80px var(--visit-col); --visit-col: 336px; }
-  .footer-grid { display: contents; }
-  .footer-inner > .footer-grid > :last-child { padding-left: 58px; }
-  .footer-inner-contact { display: grid; grid-template-columns: auto auto var(--visit-col); justify-content: space-between; column-gap: 24px; --visit-col: 336px; }
-  .footer-inner-contact > * { align-items: flex-start; justify-self: start; }
-  .footer-inner-contact .contact-link-wrap { justify-content: flex-start; }
-  .footer-inner-contact .footer-contact-link { max-width: none; width: auto; font-size: 14px; }
-  .footer-inner-contact .address-line { white-space: nowrap; }
+/* Navbar: translate button sits before Contact Us (before the menu icon on phones) */
+.navbar-main .navbar-button-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.navbar-main .navbar2-menu-button { order: 2; }
+
+/* Clinic name on two lines */
+.navbar-main .brand-name, .footer-logo-link .brand-name { display: block; font-size: 20px; line-height: 1.2; }
+.brand-name > span { display: block; }
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar-main .brand-name, .footer-logo-link .brand-name { font-size: 16px; }
+  .navbar-main .lang-button { padding-inline: 12px; font-size: 14px; }
 }
-@media (min-width: 1200px) {
-  .footer-inner, .footer-inner-contact { --visit-col: 374px; }
-  .footer-inner-contact .footer-contact-link { font-size: inherit; }
+@media (max-width: 479px) {
+  .navbar-main .brand-name { font-size: 15px; }
+  .navbar-main .navbar-button-wrap { gap: 4px; }
+  .navbar-main .lang-button { padding-inline: 10px; font-size: 13px; gap: 4px; }
 }
 
-/* Mobile menu drops below the bar, full width (Webflow's script normally positions it) */
+/* Footer contact row: equal space between the three blocks */
+@media (min-width: 1280px) {
+  .footer-inner-contact { grid-template-columns: auto auto 340px; justify-content: space-between; }
+}
+
+/* No hairline gap above the fixed navbar on scaled displays */
+.navbar-main { box-shadow: 0 -4px 0 0 #fff; }
+
+/* Blog title: banner grows with the title, so lines and date are never hidden */
+.hero-blog-bg { height: auto; min-height: 500px; }
+.blog-hero-wrap { padding-bottom: 48px; }
+.blog-hero-title { line-height: 1.35 !important; white-space: normal; max-width: 900px; margin-inline: auto; }
+
+.burger { display: none; }
 @media (max-width: 991px) {
-  .navbar-main .navbar-wrapper-2 { position: relative; }
-  .navbar-main .navbar-menu-2.w--nav-menu-open { position: absolute; top: 100%; bottom: auto; left: 0; right: 0; width: 100%; min-width: 0; transform: none !important; background: #fff; box-shadow: 0 16px 24px rgb(10 20 50 / .12); z-index: 1001; }
-}
+  .burger { display: block; position: relative; width: 24px; height: 18px; }
+  .burger span { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: var(--color-black); transition: transform .25s cubic-bezier(.23, 1, .32, 1), opacity .15s; }
+  .burger span:nth-child(1) { top: 0; }
+  .burger span:nth-child(2) { top: 8px; }
+  .burger span:nth-child(3) { top: 16px; }
+  .w--open .burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .w--open .burger span:nth-child(2) { opacity: 0; }
+  .w--open .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-/* Room for descenders (y, g) inside the heading reveal mask */
-.split-line-mask { padding-bottom: .15em; margin-bottom: -.15em; }
+  /* panel slides down from the top */
+  .navbar-main .navbar-menu-2 {
+    display: block !important; position: absolute; top: calc(100% + 8px); left: 12px; right: 12px;
+    padding: 16px 20px; background: #fff; border: 1px solid var(--color-light-gray-borde); border-radius: 24px;
+    visibility: hidden; opacity: 0; transform: translateY(-24px); clip-path: inset(0 0 100% 0 round 24px);
+    transition: transform .35s cubic-bezier(.23, 1, .32, 1), clip-path .35s cubic-bezier(.23, 1, .32, 1), opacity .25s, visibility 0s .35s;
+  }
+  .navbar-main .navbar-menu-2.w--nav-menu-open {
+    visibility: visible; opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 24px);
+    transition: transform .35s cubic-bezier(.23, 1, .32, 1), clip-path .35s cubic-bezier(.23, 1, .32, 1), opacity .25s;
+  }
+  /* then links come in from the left, one by one */
+  .navbar-main .navbar-menu-2 .nav-link-text { opacity: 0; transform: translateX(-24px); transition: opacity .15s, transform .15s; }
+  .navbar-main .navbar-menu-2.w--nav-menu-open .nav-link-text { opacity: 1; transform: none; transition: opacity .3s ease-out, transform .3s cubic-bezier(.23, 1, .32, 1); }
+  .w--nav-menu-open .nav-link-text:nth-child(1) { transition-delay: .2s !important; }
+  .w--nav-menu-open .nav-link-text:nth-child(2) { transition-delay: .26s !important; }
+  .w--nav-menu-open .nav-link-text:nth-child(3) { transition-delay: .32s !important; }
+  .w--nav-menu-open .nav-link-text:nth-child(4) { transition-delay: .38s !important; }
+  .w--nav-menu-open .nav-link-text:nth-child(5) { transition-delay: .44s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar-main .navbar-menu-2, .navbar-main .navbar-menu-2 .nav-link-text, .burger span { transition: none !important; }
+}
+@media (max-width: 767px) { .hero-blog-bg { min-height: 0; } }
+
+/* Date fields */
+.date-field { position: relative; display: flex; width: 100%; min-width: 0; margin: 0; font-weight: inherit; }
+.date-field-input { width: 100%; min-width: 0; margin: 0; cursor: pointer; }
+.date-field-label { position: absolute; left: 26px; top: 50%; transform: translateY(-50%); color: #999; font-weight: 400; pointer-events: none; }
+.date-field-input:valid + .date-field-label, .date-field-input:focus + .date-field-label { display: none; }
+.date-field-input:invalid:not(:focus)::-webkit-datetime-edit { color: transparent; }
+.contact-from .date-field-label { color: var(--color-gray, #555); }
+.care-select { width: 100%; cursor: pointer; padding-block: 0; }
+
+/* Testimonials heading stays on one line on desktop */
+@media (min-width: 992px) {
+  .heading-wraper.review .heading-title { max-width: none; white-space: nowrap; }
+}

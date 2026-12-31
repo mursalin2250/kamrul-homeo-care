@@ -1,3 +1,4 @@
+import DateField from '../components/shared/DateField'
 import { t } from '../lib/lang'
 import content from '../content/site'
 import PageHero from '../components/shared/PageHero'
@@ -64,10 +65,23 @@ export default function Contact({ text = content.contactPage }) {
 </div>
 </div>
 <div className="form-text-wrap" data-reveal="">
-<input className="contact-form-field w-input" maxLength="256" name="Email" placeholder={text.placeholder3} type="email" id="Email" required />
+<input className="contact-form-field w-input" maxLength="256" name="email" placeholder={text.placeholder3} aria-label={text.placeholder3} type="email" required />
 </div>
 <div className="form-text-wrap" data-reveal="">
-<input className="contact-form-field massage w-input" maxLength="256" name="Massage" placeholder={text.placeholder4} type="text" id="Massage" required />
+<input className="contact-form-field w-input" maxLength="20" name="phone" placeholder={text.placeholder4} aria-label={text.placeholder4} type="tel" required />
+</div>
+<div className="from-row-copy" data-reveal="">
+<div className="form-text-wrap">
+<select className="contact-form-field care-select w-select" name="care" aria-label={text.careDefault} defaultValue="">
+<option value="">{text.careDefault}</option>
+{content.services.map((s) => (
+<option key={s.num} value={s.num}>{s.title}</option>
+))}
+</select>
+</div>
+<div className="form-text-wrap">
+<DateField className="contact-form-field" label={text.datePlaceholder} />
+</div>
 </div>
 <div className="form-button-wrap" data-reveal="">
 <input type="submit" data-wait="Please wait..." className="from-submit-button w-button" value={text.value} />

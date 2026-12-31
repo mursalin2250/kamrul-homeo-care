@@ -1,5 +1,5 @@
-import content from '../content/site'
 import BrandName from './BrandName'
+import content from '../content/site'
 import { Link } from 'react-router'
 import { asset } from '../data/assets'
 
@@ -110,7 +110,7 @@ export default function Footer({ text = content.footer }) {
                                 <div className="footer-contact-title">{text.footerContactTitle3}</div>
                                 <div className="contact-link-wrap">
                                     <img src={asset('69b25951044077e534c98600_Calling.avif')} loading="lazy" alt="" className="footer-icon"/>
-                                    <a href="https://maps.google.com/" target="_blank" className="footer-contact-link" rel="noreferrer">{text.footerContactLink3.map((line) => <span key={line} className="address-line">{line}</span>)}</a>
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Shopna+Ambia+Mansion%2C+Chondipul+Point%2C+South+Surma%2C+Sylhet" target="_blank" className="footer-contact-link" rel="noreferrer">{text.footerContactLink3.map((line) => <span key={line} className="address-line">{line}</span>)}</a>
                                 </div>
                             </div>
                         </div>

@@ -1,5 +1,13 @@
 // English text -> Bangla. A missing entry shows in English.
 export default {
+ "Years of experience": "বছরের অভিজ্ঞতা",
+ "Patients treated": "রোগীকে চিকিৎসা দেওয়া হয়েছে",
+ "years of experience": "বছরের অভিজ্ঞতা",
+ "Email Address": "ইমেইল ঠিকানা",
+ "Phone Number": "ফোন নম্বর",
+ "Personalized Care": "ব্যক্তিগত যত্ন",
+ "Book Appointment": "অ্যাপয়েন্টমেন্ট বুক করুন",
+ "December 30, 2026": "৩০ ডিসেম্বর, ২০২৬",
  "Health guide": "স্বাস্থ্য নির্দেশিকা",
  "10 Questions to Ask at Your First Consultation": "প্রথম সাক্ষাতে জিজ্ঞেস করার ১০টি প্রশ্ন",
  "Warning Signs That Need a Hospital, Not a Wait": "যেসব লক্ষণে অপেক্ষা নয়, হাসপাতালে যান",

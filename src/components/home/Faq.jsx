@@ -7,7 +7,7 @@ export default function Faq({ text = content.faqSection, items = content.faq.hom
   return (
     <section className="section">
                 <div className="w-layout-blockcontainer container-big w-container">
-                    <div className={`faq-ara-conetnt faq-centered`}>
+                    <div className="faq-ara-conetnt faq-centered">
                         <div className="faq-left-conetnt">
                             <h3 className="left-heading">{text.leftHeading}</h3>
                             {intro ?? <p className="faq-sub-text">{text.faqSubText}</p>}

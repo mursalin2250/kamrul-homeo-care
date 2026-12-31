@@ -12,17 +12,21 @@ function detect() {
 
 export let lang = detect()
 const listeners = new Set()
-const EN_TITLE = document.title
+export const onLang = (fn) => (listeners.add(fn), () => listeners.delete(fn))
 
+const TITLES = { en: document.title, bn: 'ডা. কামরুলের হোমিওপ্যাথিক কেয়ার | সিলেট' }
 function apply() {
   document.documentElement.lang = lang
-  document.title = lang === 'bn' ? 'ডা. কামরুলের হোমিওপ্যাথিক কেয়ার | সিলেট' : EN_TITLE
+  document.title = TITLES[lang]
 }
 apply()
-// fetch the Bangla font early so the first switch does not flash a fallback
-document.fonts?.load('400 1em "Hind Siliguri"', 'অ')
 
-export const t = (text) => (lang === 'bn' && bn[text]) || text
+// fetch the Bangla font early so switching does not flash a fallback face
+for (const weight of [400, 500, 600, 700]) document.fonts?.load(`${weight} 16px 'Hind Siliguri'`, 'অ')
+
+// standalone figures such as "6" or "5,000+" also switch to Bangla digits
+const digits = (text) => (/^[\d,]+\+?$/.test(text) ? text.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : text)
+export const t = (text) => (lang === 'bn' ? bn[text] || digits(text) : text)
 
 export function localise(value) {
   if (typeof value === 'string') return t(value)
@@ -30,16 +34,9 @@ export function localise(value) {
   return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, localise(v)]))
 }
 
-export function subscribe(listener) {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
-}
-
-export const getLang = () => lang
-
 export function toggleLang() {
   lang = lang === 'bn' ? 'en' : 'bn'
-  try { localStorage.setItem('lang', lang) } catch { /* storage blocked: switch anyway */ }
+  try { localStorage.setItem('lang', lang) } catch { /* choice just is not remembered */ }
   apply()
-  listeners.forEach((listener) => listener())
+  listeners.forEach((fn) => fn())
 }

@@ -1,11 +1,13 @@
 import content from '../content/site'
 
-// Two lines: the break falls before "Homeopathic" in either language.
-export default function BrandName({ light = false }) {
-  const [first, second] = content.clinic.name.split(/\s+(?=Homeopathic|হোমিও)/)
+// Always two lines, broken before "Homeopathic" in either language.
+export default function BrandName({ light }) {
+  const name = content.clinic.name
+  const at = name.search(/Homeopathic|হোমিওপ্যাথিক/)
   return (
-    <span className={`brand-name${light ? ' light' : ''}`}>
-      <span>{first}</span> <span>{second}</span>
+    <span className={light ? 'brand-name light' : 'brand-name'}>
+      <span>{name.slice(0, at).trim()}</span>{' '}
+      <span>{name.slice(at)}</span>
     </span>
   )
 }

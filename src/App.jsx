@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
 import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
-import { subscribe, getLang } from './lib/lang'
+import { lang, onLang } from './lib/lang'
 import Motion from './lib/Motion'
 
 import Navbar from './components/Navbar'
@@ -21,38 +21,38 @@ function ScrollToTop() {
   return null
 }
 
-// Set once the visitor has navigated or switched language.
-let settled = false
+// Entrance animations play on the first view only, so later page and language
+// changes show at once.
+function Site() {
+  const language = useSyncExternalStore(onLang, () => lang)
+  const { pathname } = useLocation()
+  const [start] = useState(`${language}${pathname}`)
+  const [moved, setMoved] = useState(false)
+  if (!moved && start !== `${language}${pathname}`) setMoved(true)
 
-// Keyed by route and language so animations are rebuilt for each.
-// After the first view, what is already on screen appears immediately.
-function PageMotion({ lang }) {
-  const { pathname, key } = useLocation()
-  const [initialLang] = useState(lang)
-  if (key !== 'default' || lang !== initialLang) settled = true
-  return <Motion key={pathname + lang} instant={settled} />
+  return (
+    <div className="page-wraper" key={language}>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blogs/:slug" element={<BlogDetails />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/style-guide" element={<StyleGuide />} />
+      </Routes>
+      <Footer />
+      {!moved && <Motion />}
+    </div>
+  )
 }
 
 function App() {
-  const lang = useSyncExternalStore(subscribe, getLang)
-
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="page-wraper" key={lang}>
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/blogs" element={<Blogs />} />
-          <Route path="/blogs/:slug" element={<BlogDetails />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/style-guide" element={<StyleGuide />} />
-        </Routes>
-        <Footer />
-      </div>
-      <PageMotion lang={lang} />
+      <Site />
     </BrowserRouter>
   )
 }

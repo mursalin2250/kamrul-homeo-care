@@ -1,60 +1,64 @@
 // All website copy lives here.
-import { localise } from '../lib/lang'
+import { localise, onLang } from '../lib/lang'
 
-const content = {
+// FILL THESE IN with the doctor's real figures (digits only, e.g. '12' and '5,000').
+const YEARS_OF_EXPERIENCE = '__'
+const PATIENTS_TREATED = '__'
+
+const english = {
   "posts": [
     {
       "slug": "10-questions-to-ask-at-your-first-consultation",
       "image": "69b28e43507dbedc3b3c3e50_Mask_group_2x.png",
-      "date": "Health guide",
+      "date": "December 30, 2026",
       "title": "10 Questions to Ask at Your First Consultation"
     },
     {
       "slug": "warning-signs-that-need-a-hospital-not-a-wait",
       "image": "69b28dcf4a4da70e096e2150_Mask_group.png",
-      "date": "Health guide",
+      "date": "December 30, 2026",
       "title": "Warning Signs That Need a Hospital, Not a Wait"
     },
     {
       "slug": "how-to-keep-a-simple-symptom-diary",
       "image": "69b28d954a525b065293e321_Mask_group_1_-p-500.png",
-      "date": "Health guide",
+      "date": "December 30, 2026",
       "title": "How to Keep a Simple Symptom Diary"
     },
     {
       "slug": "what-to-bring-to-your-appointment",
       "image": "69b28c30534625d1beaf5b87_Mask_group_2_-p-800.png",
-      "date": "Health guide",
+      "date": "December 30, 2026",
       "title": "What to Bring to Your Appointment"
     },
     {
       "slug": "better-sleep-everyday-habits-that-help",
       "image": "69b28bc6a13b402e7fb1af99_Mask_group_3_.png",
-      "date": "Health guide",
+      "date": "December 30, 2026",
       "title": "Better Sleep: Everyday Habits That Help"
     },
     {
       "slug": "talking-to-your-doctors-about-all-your-medicines",
       "image": "69b28b60a18269a33de56276_Mask_group_4_-p-800.png",
-      "date": "Health guide",
+      "date": "December 30, 2026",
       "title": "Talking to Your Doctors About All Your Medicines"
     },
     {
       "slug": "healthy-eating-for-a-busy-week",
       "image": "69b28b1c968bbdb9f51e016b_Mask_group_5_.png",
-      "date": "Health guide",
+      "date": "December 30, 2026",
       "title": "Healthy Eating for a Busy Week"
     },
     {
       "slug": "when-to-ask-for-a-blood-test-or-specialist",
       "image": "69b28af195aa233eda04e923_Mask_group_6_-p-800.png",
-      "date": "Health guide",
+      "date": "December 30, 2026",
       "title": "When to Ask for a Blood Test or Specialist"
     },
     {
       "slug": "caring-for-your-skin-through-the-seasons",
       "image": "69b28a73c47189dc58e7d73b_Mask_group_7_-p-800.png",
-      "date": "Health guide",
+      "date": "December 30, 2026",
       "title": "Caring for Your Skin Through the Seasons"
     }
   ],
@@ -193,16 +197,16 @@ const content = {
   },
   "stats": [
     {
-      "n": "1:1",
-      "t": "Personal consultations"
+      "n": `${YEARS_OF_EXPERIENCE}+`,
+      "t": "Years of experience"
+    },
+    {
+      "n": `${PATIENTS_TREATED}+`,
+      "t": "Patients treated"
     },
     {
       "n": "6",
       "t": "Areas of consultation"
-    },
-    {
-      "n": "2nd",
-      "t": "Floor, Shopna Ambia Mansion"
     }
   ],
   "testimonials": [
@@ -310,9 +314,11 @@ const content = {
     "href2": "tel:+8801711020477",
     "placeholder": "First Name",
     "placeholder2": "Last Name",
-    "placeholder3": "Email",
-    "placeholder4": "Message",
-    "value": "Send Message"
+    "placeholder3": "Email Address",
+    "placeholder4": "Phone Number",
+    "value": "Book Appointment",
+    "careDefault": "Personalized Care",
+    "datePlaceholder": "Preferred Date"
   },
   "trustUs": {
     "dateText": "By appointment",
@@ -329,8 +335,8 @@ const content = {
   "promo": {
     "leftHeading": "Care With Time for You",
     "paragraphLarge": "Every visit is planned so you can speak openly and leave knowing the next step.",
-    "advancedTitle": "1:1",
-    "qualitySubtext": "personal consultation",
+    "advancedTitle": YEARS_OF_EXPERIENCE,
+    "qualitySubtext": "years of experience",
     "missionText": "Our aim is to give you clear information so you can decide about your care with confidence.",
     "buttonBuleText": "Book a consultation",
     "textBlock2": "Consultation by",
@@ -361,5 +367,7 @@ const content = {
   }
 }
 
-// Translated on each read, so a language switch needs no reload.
-export default new Proxy(content, { get: (target, key) => localise(target[key]) })
+// live binding: importers see the new language on their next render
+let content = localise(english)
+onLang(() => { content = localise(english) })
+export { content as default }

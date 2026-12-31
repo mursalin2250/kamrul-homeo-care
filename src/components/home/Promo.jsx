@@ -53,7 +53,15 @@ export default function Promo({ text = content.promo }) {
                                 </div>
                                 <div className="rt-corner-image">
                                     <img src={asset('69b7944aed114e6168bc3b72_Figure_→_care-image-1.jpg_1_.avif')} loading="lazy" alt="" className="dr-image" />
-                                    <img src={asset('badge-years.svg')} loading="lazy" alt="" className="round-image" />
+                                    <svg viewBox="0 0 152 152" className="round-image" role="img" aria-label={`${text.advancedTitle} ${text.qualitySubtext}`}>
+                                      <circle cx="76" cy="76" r="76" fill="#266CFE" />
+                                      <circle cx="76" cy="76" r="42" fill="none" stroke="rgb(255 255 255 / .5)" />
+                                      <path id="badge-ring" fill="none" d="M76 19a57 57 0 1 1-.01 0" />
+                                      <text fill="#fff" fontSize="12" fontWeight="600" dominantBaseline="middle">
+                                        <textPath href="#badge-ring" textLength="354">{`${text.advancedTitle}+ ${text.qualitySubtext} • ${text.advancedTitle}+ ${text.qualitySubtext} •`}</textPath>
+                                      </text>
+                                      <path d="M68 84l16-16m-13 0h13v13" fill="none" stroke="#fff" strokeWidth="2" />
+                                    </svg>
                                 </div>
                             </div>
                         </div>

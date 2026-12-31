@@ -1,5 +1,6 @@
 import { Navigate, useParams } from 'react-router'
 import articles from '../content/articles'
+import articlesBn from '../content/articlesBn'
 import content from '../content/site'
 import { lang, t } from '../lib/lang'
 import { asset } from '../data/assets'
@@ -7,7 +8,7 @@ import { asset } from '../data/assets'
 export default function BlogDetails() {
   const { slug } = useParams()
   const post = content.posts.find((p) => p.slug === slug)
-  const article = articles[slug]
+  const article = articles[slug] && { ...articles[slug], ...(lang === 'bn' && articlesBn[slug]) }
   if (!post || !article) return <Navigate to="/blogs" replace />
 
   const [first, second, last] = article.sections
@@ -36,7 +37,6 @@ export default function BlogDetails() {
           <div className="thumbnail-big-wraper">
             <img src={asset(article.image)} alt="" className="thumbnail-big-image" />
             <article className="rich-text-wrap">
-              {lang === 'bn' && <p lang="bn"><strong>এই লেখাটি এখনো শুধু ইংরেজিতে আছে।</strong></p>}
               <p>{article.intro}</p>
               <div className="rich-text-block--1 w-richtext">
                 <h4>{first.title}</h4>

@@ -1,9 +1,9 @@
 import content from '../content/site'
+import BrandName from './BrandName'
+import LanguageButton from './LanguageButton'
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router'
 import { asset } from '../data/assets'
-import LanguageButton from './LanguageButton'
-import BrandName from './BrandName'
 
 export default function Navbar({ text = content.navbar }) {
   const { pathname } = useLocation()
@@ -45,14 +45,6 @@ export default function Navbar({ text = content.navbar }) {
           <nav
             role="navigation"
             className={`navbar-menu-2 w-nav-menu ${menuOpen ? 'w--nav-menu-open' : ''}`}
-            style={
-              menuOpen
-                ? {
-                    display: 'block',
-                    transition: 'height 400ms ease',
-                  }
-                : undefined
-            }
           >
             <div className="navbar-inner-menu-2">
               <Link
@@ -96,22 +88,13 @@ export default function Navbar({ text = content.navbar }) {
               onClick={() => setMenuOpen((v) => !v)}
               role="button"
               aria-label="menu"
+              aria-expanded={menuOpen}
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') setMenuOpen((v) => !v)
               }}
             >
-              <div className="menu-icon-2">
-                <div className="menu-cross-wrap">
-                  <div className="menu-cross-line-01" />
-                  <div className="menu-cross-line-02" />
-                </div>
-                <div className="menu-3-line-wrap">
-                  <div className="menu-icon-line-top-2" />
-                  <div className="menu-icon2-line-middle-2" />
-                  <div className="menu-icon-line-bottom-2" />
-                </div>
-              </div>
+              <span className="burger" aria-hidden="true"><span /><span /><span /></span>
             </div>
             <LanguageButton />
             <div className="desktop-btn-wrap">

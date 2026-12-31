@@ -24,7 +24,8 @@ const RISE = [
 const EASE = 'power3.out'
 const START = 'top bottom'
 
-function reveal(targets, from, duration) {
+function reveal(selector, from, duration) {
+  const targets = gsap.utils.toArray(selector)
   if (!targets.length) return
   gsap.set(targets, from)
   ScrollTrigger.batch(targets, {
@@ -45,20 +46,13 @@ function reveal(targets, from, duration) {
 
 // Mounted after the page with key={pathname}, so the DOM exists and
 // everything is reverted on route change.
-export default function Motion({ instant }) {
+export default function Motion() {
   useGSAP(() => {
-    // on page or language change, never hide anything already on screen
-    const pick = (selector) =>
-      gsap.utils
-        .toArray(selector)
-        .filter((el) => !instant || el.getBoundingClientRect().top >= window.innerHeight)
-
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      pick(SPLIT).forEach((el) => {
+      gsap.utils.toArray(SPLIT).forEach((el) => {
         SplitText.create(el, {
           type: 'words,lines',
           mask: 'lines',
-          linesClass: 'split-line',
           autoSplit: true,
           onSplit: (split) =>
             gsap.from(split.lines, {
@@ -72,10 +66,10 @@ export default function Motion({ instant }) {
         })
       })
 
-      reveal(pick(FADE), { opacity: 0 }, 0.8)
-      reveal(pick(RISE), { opacity: 0, y: 25 }, 0.6)
+      reveal(FADE, { opacity: 0 }, 0.8)
+      reveal(RISE, { opacity: 0, y: 25 }, 0.6)
 
-      pick('.quality-image').forEach((el) => {
+      gsap.utils.toArray('.quality-image').forEach((el) => {
         gsap.from(el, {
           scale: 1.5,
           filter: 'blur(10px)',
@@ -86,7 +80,7 @@ export default function Motion({ instant }) {
         })
       })
 
-      pick('.footer-top-line').forEach((el) => {
+      gsap.utils.toArray('.footer-top-line').forEach((el) => {
         gsap.from(el, {
           scaleX: 0,
           transformOrigin: 'left',
